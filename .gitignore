@@ -1,0 +1,22 @@
+﻿# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+!.mvn/wrapper/maven-wrapper.properties
+
+# IDE
+.idea/
+*.iml
+.eclipse/
+.project
+.settings/
+.classpath
+
+# Logs
+*.log
+
+# Environment — NEVER commit real secrets!
+.env
+!.env.example

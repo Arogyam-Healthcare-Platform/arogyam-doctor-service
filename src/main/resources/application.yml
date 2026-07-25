@@ -1,0 +1,36 @@
+server:
+  port: 8003
+
+spring:
+  application:
+    name: arogyam-doctor-service
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/arogyam_doctor}
+    username: ${SPRING_DATASOURCE_USERNAME:arogyam_admin}
+    password: ${SPRING_DATASOURCE_PASSWORD:arogyam_secure_pass_2026}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+# SpringDoc OpenAPI / Swagger UI Settings
+springdoc:
+  api-docs:
+    path: /api/v1/openapi.json
+  swagger-ui:
+    path: /docs
+    operationsSorter: method
+
+app:
+  security:
+    jwt-secret: 09d25e094faa6ca2556c818166b7a9563b93f7099f6f0f4caa6cf63b88e8d3e7
+  grpc:
+    auth-service-host: ${AUTH_SERVICE_GRPC_HOST:localhost}
+    auth-service-port: ${AUTH_SERVICE_GRPC_PORT:50051}
